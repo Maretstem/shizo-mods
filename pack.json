@@ -1,6 +1,6 @@
 {
   "name": "SHIZOSTAN",
-  "version": "1.0.51",
+  "version": "1.0.52",
   "minecraft": "1.21.11",
   "loader": {
     "type": "fabric",
@@ -8,6 +8,11 @@
   },
   "changelog": "добавление кента",
   "history": [
+    {
+      "version": "1.0.52",
+      "date": "2026-12-01",
+      "changelog": "добавление кента"
+    },
     {
       "version": "1.0.51",
       "date": "2026-12-01",
@@ -152,11 +157,6 @@
       "version": "1.0.23",
       "date": "2026-11-16",
       "changelog": "обновление итостоков"
-    },
-    {
-      "version": "1.0.22",
-      "date": "2026-11-15",
-      "changelog": "иди нахуй око"
     }
   ],
   "files": [
@@ -479,10 +479,10 @@
       "git": "d38469ccfb70bb896fc66d267f6acdd9ff6f043f"
     },
     {
-      "path": "mods/mcfriend-1.0.0-port.8.jar",
-      "sha1": "d98f17f8286d34e7e7833100042ee9d5728c8f0b",
-      "size": 5144494,
-      "git": "b0de72e6c3b68d23e6c37974ee3b9962123e170f"
+      "path": "mods/mcfriend-1.0.0-port.9.jar",
+      "sha1": "810c6ebcdf1961a80ab2042a57deaf93b20ab6e6",
+      "size": 5146422,
+      "git": "93849f7635e407353726f2cc4c691b99c5312fe4"
     },
     {
       "path": "mods/mcw-holidays-1.1.2-mc1.21.11fabric.jar",
