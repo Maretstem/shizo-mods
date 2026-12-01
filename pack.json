@@ -1,13 +1,18 @@
 {
   "name": "SHIZOSTAN",
-  "version": "1.0.57",
+  "version": "1.0.58",
   "minecraft": "1.21.11",
   "loader": {
     "type": "fabric",
     "version": "0.20.1"
   },
-  "changelog": "",
+  "changelog": "фикс ради фикса (а вы что думали админ еблан ? нет он просто конченый)",
   "history": [
+    {
+      "version": "1.0.58",
+      "date": "2026-12-01",
+      "changelog": "фикс ради фикса (а вы что думали админ еблан ? нет он просто конченый)"
+    },
     {
       "version": "1.0.57",
       "date": "2026-12-01",
@@ -152,11 +157,6 @@
       "version": "1.0.29",
       "date": "2026-11-17",
       "changelog": "обновление главного меню"
-    },
-    {
-      "version": "1.0.28",
-      "date": "2026-11-16",
-      "changelog": ""
     }
   ],
   "files": [
@@ -479,10 +479,10 @@
       "git": "d38469ccfb70bb896fc66d267f6acdd9ff6f043f"
     },
     {
-      "path": "mods/mcfriend-1.0.0-port.16.jar",
-      "sha1": "b5fecb944e01afd5da08148a04bc1586f82177ae",
-      "size": 5230425,
-      "git": "aa05040ddba0ff12e11f6a89b3cf5ab09ec07dc0"
+      "path": "mods/mcfriend-1.0.0-port.18.jar",
+      "sha1": "4b3d640cde1e7db48f7611a988f6f8611617e8a7",
+      "size": 5230696,
+      "git": "1394312986ff18c5b51b9e5d9567367bac09b991"
     },
     {
       "path": "mods/mcw-holidays-1.1.2-mc1.21.11fabric.jar",
