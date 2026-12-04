@@ -1,13 +1,18 @@
 {
   "name": "SHIZOSTAN",
-  "version": "1.0.60",
+  "version": "1.0.61",
   "minecraft": "1.21.11",
   "loader": {
     "type": "fabric",
     "version": "0.20.1"
   },
-  "changelog": "Снежка!",
+  "changelog": "обновление мода на борю",
   "history": [
+    {
+      "version": "1.0.61",
+      "date": "2026-12-04",
+      "changelog": "обновление мода на борю"
+    },
     {
       "version": "1.0.60",
       "date": "2026-12-01",
@@ -152,11 +157,6 @@
       "version": "1.0.32",
       "date": "2026-11-22",
       "changelog": "Обновлен ии мобов"
-    },
-    {
-      "version": "1.0.31",
-      "date": "2026-11-18",
-      "changelog": ""
     }
   ],
   "files": [
@@ -479,10 +479,10 @@
       "git": "d38469ccfb70bb896fc66d267f6acdd9ff6f043f"
     },
     {
-      "path": "mods/mcfriend-1.0.0-port.23.jar",
-      "sha1": "f5728cdf2e568d68fb2fa09f8139cbf33d6788e6",
-      "size": 5225857,
-      "git": "0ee71f7ebad7edc6ff0f80e28c1ca0dcf20088fd"
+      "path": "mods/mcfriend-1.0.0-port.26.jar",
+      "sha1": "7b0a92c66f1ed3852f741970ae8005524d960e5d",
+      "size": 5536025,
+      "git": "b6e5932f513fefc0c8e69fdc0c0aef3b8081bd2a"
     },
     {
       "path": "mods/mcw-holidays-1.1.2-mc1.21.11fabric.jar",
