@@ -1,5 +1,5 @@
 // Страница панели. Имена файлов и любые чужие строки попадают в DOM только через textContent.
-import { canPush, client, DEV_TAGS, loadDevlog, loadState, mediaExt, modKey, nextVersion, publishDevlog, publishSafe } from './core.js?v=5';
+import { canPush, client, DEV_TAGS, loadDevlog, loadState, mediaExt, modKey, nextVersion, parseOptions, publishDevlog, publishSafe, saveSettings } from './core.js?v=6';
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, cls, text) => {
@@ -128,6 +128,7 @@ function showAuth() {
   $('#logout').hidden = !token;
   $('#pub').disabled = !token;
   $('#dpub').disabled = !token;
+  $('#ssave').disabled = !token;
   drawPosts();
   if (!token) say('Чтобы публиковать, войди ключом GitHub (блок наверху).');
 }

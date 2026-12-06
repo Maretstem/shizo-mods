@@ -108,7 +108,7 @@ export async function publish(gh, state, { version, changelog = '', news = '', a
     // История для блока «Что нового» в лаунчере (то же правило, что в tools/make-pack.mjs)
     // Новость на главной лаунчера: необязательна, хранятся последние 10
     news: news.trim() ? [{ date: new Date().toISOString().slice(0, 10), text: news.trim() }, ...(state.pack.news ?? [])].slice(0, 10) : state.pack.news ?? [],
-    history: [{ version, date: new Date().toISOString().slice(0, 10), changelog: String(changelog).trim() }, ...(state.pack.history ?? []).filter((h) => h.version !== version)].slice(0, 30),
+    history: [{ version, date: new Date().toISOString().slice(0, 10), changelog: String(changelog).trim(), mods: modDiff(state.pack.files, entries) }, ...(state.pack.history ?? []).filter((h) => h.version !== version)].slice(0, 30),
     files: entries.sort((a, b) => a.path.localeCompare(b.path)).map((f) => (keepsUserEdits(f.path) ? { ...f, overwrite: false } : f)),
   };
   tree.push({ path: 'pack.json', mode: '100644', type: 'blob', content: JSON.stringify(pack, null, 2) + '\n' });
@@ -119,6 +119,51 @@ export async function publish(gh, state, { version, changelog = '', news = '', a
   onStep('Публикую');
   await pushBranches(gh, commit);
   return pack;
+}
+
+// Какие моды добавились и убраны: показывается в истории версий лаунчера
+export function modDiff(before = [], after = []) {
+  const names = (l) => new Set(l.map((f) => f.path).filter((p) => p.startsWith('mods/')).map((p) => p.slice(5)));
+  const a = names(before);
+  const b = names(after);
+  return { added: [...b].filter((x) => !a.has(x)), removed: [...a].filter((x) => !b.has(x)) };
+}
+
+// Сервер в списке игры и настройки options.txt (бинды и т.п.) без новой версии сборки:
+// лаунчер сверяет pack.json перед каждым запуском и применит их при следующей игре.
+// options — текст строками «ключ:значение».
+export function parseOptions(text) {
+  const out = {};
+  for (const line of String(text ?? '').split(/\r?\n/)) {
+    const t = line.trim();
+    if (!t || t.startsWith('#')) continue;
+    const i = t.indexOf(':');
+    if (i < 1 || !/^[\w.\-]+$/.test(t.slice(0, i))) throw new Error(`Строка «${t}»: нужен вид ключ:значение, например key_key.jump:key.keyboard.space`);
+    out[t.slice(0, i)] = t.slice(i + 1);
+  }
+  return out;
+}
+
+export async function saveSettings(gh, state, { server, options, onStep = () => {} }) {
+  const address = String(server?.address ?? '').trim();
+  if (address && !/^[\w.-]+(:\d{1,5})?$/.test(address)) throw new Error('Адрес сервера: например play.example.com или 1.2.3.4:25565');
+  for (let attempt = 1; ; attempt++) {
+    const pack = { ...state.pack };
+    if (address) pack.server = { name: String(server.name ?? '').trim().slice(0, 60) || pack.name || 'SHIZOSTAN', address };
+    else delete pack.server;
+    if (options && Object.keys(options).length) pack.options = options;
+    else delete pack.options;
+    onStep('Сохраняю настройки');
+    const tree = (await gh('/git/trees', { method: 'POST', body: { base_tree: state.treeSha, tree: [{ path: 'pack.json', mode: '100644', type: 'blob', content: JSON.stringify(pack, null, 2) + '\n' }] } })).sha;
+    const commit = (await gh('/git/commits', { method: 'POST', body: { message: 'Настройки сборки: сервер и options.txt', tree, parents: [state.head] } })).sha;
+    try {
+      await pushBranches(gh, commit);
+      return pack;
+    } catch (e) {
+      if (!e.conflict || attempt >= 3) throw e;
+      state = await loadState(gh);
+    }
+  }
 }
 
 // main без force: если другой админ успел раньше, GitHub откажет — вызывающий пересоберёт поверх его версии.

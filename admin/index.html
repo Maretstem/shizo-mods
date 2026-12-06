@@ -43,6 +43,7 @@ label.chk{flex-direction:row;align-items:center;gap:10px;color:var(--t);font-wei
 #ddrop{border:2px dashed var(--l);border-radius:16px;padding:20px;text-align:center;cursor:pointer}#ddrop.over{border-color:var(--pink);background:rgba(240,63,208,.12)}
 #dmedia{display:flex;gap:10px;flex-wrap:wrap;max-height:none}#dmedia li{position:relative;width:120px}#dmedia img,#dmedia video{width:120px;height:80px;object-fit:cover;border-radius:10px;display:block;background:rgba(8,5,20,.5)}#dmedia button{position:absolute;top:4px;right:4px;padding:2px 8px}
 #dposts li{display:flex;gap:10px;align-items:center;padding:8px 2px;border-top:1px solid var(--l)}#dposts li:first-child{border:0}
+.plan{max-height:none;font:13px/1.7 Consolas,monospace}.plan .padd{color:var(--ok)}.plan .pdel{color:var(--bad)}
 .tag.dev{background:rgba(155,69,245,.22);color:#d7b8ff}.tag.event{background:rgba(255,196,87,.18);color:var(--warn)}.tag.update{background:rgba(95,227,154,.18);color:var(--ok)}
 </style>
 </head>
@@ -115,6 +116,7 @@ label.chk{flex-direction:row;align-items:center;gap:10px;color:var(--t);font-wei
   <section class="card" data-page="pack" hidden>
     <h2>Выпустить обновление сборки</h2>
     <p id="changes" class="m"></p>
+    <ul id="plan" class="plan" hidden></ul>
     <label>Номер версии<input id="ver" autocomplete="off"></label>
     <label>Что нового (игроки увидят это в лаунчере)<textarea id="notes" rows="3"></textarea></label>
     <p class="m">Новости и ивенты публикуются во вкладке «Новости и разработка» — без обновления сборки.</p>
@@ -122,6 +124,6 @@ label.chk{flex-direction:row;align-items:center;gap:10px;color:var(--t);font-wei
     <pre id="out" hidden></pre>
   </section>
 </main>
-<script type="module" src="ui.js?v=5"></script>
+<script type="module" src="ui.js?v=6"></script>
 </body>
 </html>
