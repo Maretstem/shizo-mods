@@ -1,5 +1,5 @@
 // Страница панели. Имена файлов и любые чужие строки попадают в DOM только через textContent.
-import { canPush, client, DEV_TAGS, loadDevlog, loadState, mediaExt, modKey, nextVersion, parseOptions, publishDevlog, publishSafe, saveSettings } from './core.js?v=6';
+import { canPush, client, DEV_TAGS, loadDevlog, loadState, mediaExt, modKey, nextVersion, parseOptions, publishDevlog, publishSafe, saveSettings } from './core.js?v=7';
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, cls, text) => {

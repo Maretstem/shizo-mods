@@ -114,6 +114,16 @@ label.chk{flex-direction:row;align-items:center;gap:10px;color:var(--t);font-wei
   </section>
 
   <section class="card" data-page="pack" hidden>
+    <h2>Сервер и настройки игры</h2>
+    <p class="m">Сервер всегда стоит первым в списке серверов у игроков сборки. Настройки — строки options.txt: игроку ставятся, только если он сам их не менял. Сохраняется <b>без новой версии сборки</b> — применится при следующем запуске.</p>
+    <div class="row"><label class="grow">Название сервера<input id="sname" maxlength="60" autocomplete="off" placeholder="SHIZOSTAN"></label><label class="grow">Адрес<input id="saddr" autocomplete="off" placeholder="play.shizostan.fun"></label></div>
+    <label>Бинды и настройки (ключ:значение, по строке)<textarea id="sopts" rows="5" spellcheck="false" placeholder="key_key.jump:key.keyboard.space"></textarea></label>
+    <div class="tags" id="spresets" aria-label="Готовые строки"></div>
+    <p class="m">Названия клавиш — как в options.txt игры: key.keyboard.r, key.mouse.left. Ключи модов смотри в своём options.txt.</p>
+    <div class="row"><button id="ssave" class="go">Сохранить сервер и настройки</button><span id="sstatus" class="m grow" role="status"></span></div>
+  </section>
+
+  <section class="card" data-page="pack" hidden>
     <h2>Выпустить обновление сборки</h2>
     <p id="changes" class="m"></p>
     <ul id="plan" class="plan" hidden></ul>
@@ -124,6 +134,6 @@ label.chk{flex-direction:row;align-items:center;gap:10px;color:var(--t);font-wei
     <pre id="out" hidden></pre>
   </section>
 </main>
-<script type="module" src="ui.js?v=6"></script>
+<script type="module" src="ui.js?v=7"></script>
 </body>
 </html>
