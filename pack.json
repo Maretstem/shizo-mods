@@ -1,13 +1,24 @@
 {
   "name": "SHIZOSTAN",
-  "version": "1.0.63",
+  "version": "1.0.64",
   "minecraft": "1.21.11",
   "loader": {
     "type": "fabric",
     "version": "0.20.1"
   },
-  "changelog": "обновление снежки",
+  "changelog": "мод на rp",
   "history": [
+    {
+      "version": "1.0.64",
+      "date": "2026-12-25",
+      "changelog": "мод на rp",
+      "mods": {
+        "added": [
+          "LovsPlayer-Fabric-1.21.11-Themes-v8.jar"
+        ],
+        "removed": []
+      }
+    },
     {
       "version": "1.0.63",
       "date": "2026-12-04",
@@ -150,11 +161,6 @@
     },
     {
       "version": "1.0.35",
-      "date": "2026-11-22",
-      "changelog": ""
-    },
-    {
-      "version": "1.0.34",
       "date": "2026-11-22",
       "changelog": ""
     }
@@ -477,6 +483,12 @@
       "sha1": "4d6d935f87b0f269148cfe6079dbed332b9133b8",
       "size": 1018314,
       "git": "d38469ccfb70bb896fc66d267f6acdd9ff6f043f"
+    },
+    {
+      "path": "mods/LovsPlayer-Fabric-1.21.11-Themes-v8.jar",
+      "sha1": "db2cffe42ecc567569b98fd6c0888a9e300f5534",
+      "size": 18951927,
+      "git": "1ec4aa0738c0dc1eec6cf8c1a600c20dcd8d42da"
     },
     {
       "path": "mods/mcfriend-2.0.1-port.2.jar",
